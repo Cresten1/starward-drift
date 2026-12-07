@@ -1,0 +1,177 @@
+/* Starward Drift — ship's glass: dark panels, thin lines, quiet type. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #dbe7f5;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+.panel {
+  position: fixed;
+  background: rgba(8, 14, 26, 0.72);
+  border: 1px solid rgba(120, 170, 220, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+
+#hud-status {
+  top: 14px;
+  left: 14px;
+  width: 228px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+#fuel-text { font-weight: 700; font-size: 14px; }
+
+.bar {
+  height: 9px;
+  margin: 6px 0 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#fuel-bar {
+  height: 100%;
+  width: 100%;
+  background: #6ee7a0;
+  transition: width 0.2s linear;
+}
+
+#hud-status .row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+
+#sector-text {
+  margin-top: 6px;
+  color: #8fb8dd;
+  font-style: italic;
+  font-size: 12px;
+}
+
+#hud-log {
+  top: 14px;
+  right: 14px;
+  width: 308px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.log-title {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: #8fb8dd;
+  margin-bottom: 5px;
+}
+
+#log-list { list-style: none; }
+#log-list li {
+  padding: 2.5px 0;
+  border-top: 1px solid rgba(120, 170, 220, 0.14);
+  color: #c9d9ec;
+}
+#log-list li:first-child { border-top: none; }
+
+#minimap {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  border: 1px solid rgba(120, 170, 220, 0.35);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #a9c6e4;
+  background: rgba(8, 14, 26, 0.6);
+  padding: 6px 14px;
+  border-radius: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#banner {
+  position: fixed;
+  top: 21%;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  background: rgba(8, 16, 30, 0.82);
+  border: 1px solid rgba(110, 231, 255, 0.55);
+  border-radius: 10px;
+  padding: 14px 26px;
+  max-width: 620px;
+}
+
+#banner.show { opacity: 1; transform: translate(-50%, 0); }
+#banner strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: #6ee7ff;
+  margin-bottom: 5px;
+}
+#banner span { font-size: 14.5px; color: #e6f0fb; }
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(4, 6, 14, 0.45);
+  pointer-events: none;
+  padding: 20px;
+}
+
+#overlay.show { display: flex; }
+#overlay h1 {
+  font-size: 54px;
+  letter-spacing: 0.3em;
+  color: #eaf3ff;
+  text-shadow: 0 0 26px rgba(110, 190, 255, 0.65);
+  margin-bottom: 14px;
+}
+#overlay .sub { font-size: 16.5px; color: #c9d9ec; margin-bottom: 12px; line-height: 1.5; }
+#overlay .keys { font-size: 14.5px; color: #9fc0e2; line-height: 1.7; margin-bottom: 12px; }
+#overlay .go {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #6ee7a0;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}

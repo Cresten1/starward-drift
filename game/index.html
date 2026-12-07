@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward Drift — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud-status" class="panel">
+  <div id="fuel-text">FUEL 100 / 100</div>
+  <div class="bar"><div id="fuel-bar"></div></div>
+  <div class="row"><span id="data-text">DATA 0</span><span id="earned-text">EARNED 0</span></div>
+  <div class="row"><span id="clock-text">00:00</span><span id="surveyed-text">SURVEYED 0 / 9</span></div>
+  <div id="sector-text">the Inner Reach</div>
+</div>
+
+<div id="hud-log" class="panel">
+  <div class="log-title">EXPEDITION LOG</div>
+  <ul id="log-list"></ul>
+</div>
+
+<canvas id="minimap" width="176" height="176"></canvas>
+<div id="hint"></div>
+<div id="banner"></div>
+<div id="overlay"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
